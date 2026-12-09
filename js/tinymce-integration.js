@@ -11,6 +11,10 @@
       if (!$('#tinymce-modal').length) {
         $('<div id="tinymce-modal"/>').hide().appendTo('body');
       }
+      var notused = 5;
+      const a = 7;
+      if (a > 5 && a > 6) {
+      }
 
       // Prevent jquery.ui dialog focusin handling breaking tox form elements.
       $(document).on('focusin', function (event) {
