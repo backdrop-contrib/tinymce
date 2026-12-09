@@ -7,7 +7,7 @@
 "use strict";
 
 Backdrop.behaviors.tinymceAdmin = {
-  attach: function (context, settings) {
+  attach: function () {
     let selectedEditor = $('select[name="editor"]').val();
     if (selectedEditor !== 'tinymce') {
       return;
@@ -17,7 +17,7 @@ Backdrop.behaviors.tinymceAdmin = {
     let featureList = Backdrop.behaviors.tinymceAdmin.buildFeatures();
     Backdrop.editorConfiguration.addedFeature(featureList[valueStore]);
 
-    selectProfile.on('change', function (event) {
+    selectProfile.on('change', function () {
       let newProfile = this.value;
       let oldProfile = valueStore;
 

@@ -271,7 +271,7 @@
   };
 
   // Register plugin features.
-  tinymce.PluginManager.add('backdropimage', function(editor, url) {
+  tinymce.PluginManager.add('backdropimage', function(editor, _url) {
     editor.on('PreInit', function () {
       // Override allowed tags schema for figcaption tags, to comply with
       // CKEditor implementation in core. For better interchangeability.

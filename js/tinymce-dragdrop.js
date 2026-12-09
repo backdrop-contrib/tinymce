@@ -35,7 +35,7 @@
   };
 
   Backdrop.behaviors.tinymceAdminDragdrop = {
-    attach: function (context, settings) {
+    attach: function () {
 
       let updateFormItem = function () {
         setTimeout(function () {

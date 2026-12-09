@@ -1,0 +1,11 @@
+name: Oxlint
+on: [pull_request]
+jobs:
+  js_linter:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Oxlint
+        uses: indigoxela/gha_composite/actions/oxlint@main
+        with:
+          paths_to_check: "js"
