@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  window.tinymceImageUploadHandler = function (blobInfo, progress) {
+  window.tinymceImageUploadHandler = function (blobInfo, _progress) {
     return new Promise( function (resolve, reject) {
       const xhr = new XMLHttpRequest();
       let myurl = tinymce.activeEditor.options.get('images_upload_url');

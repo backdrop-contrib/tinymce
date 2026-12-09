@@ -6,7 +6,7 @@
 
   'use strict';
 
-  tinymce.PluginManager.add('liststyle', function(editor, url) {
+  tinymce.PluginManager.add('liststyle', function(editor, _url) {
     editor.on('PreInit', function () {
       editor.parser.addAttributeFilter('data-list-style', function (nodes) {
         for (let i = 0; i < nodes.length; i++) {

@@ -124,7 +124,7 @@
   };
 
   // Register plugin features.
-  tinymce.PluginManager.add('backdroplink', function(editor, url) {
+  tinymce.PluginManager.add('backdroplink', function(editor, _url) {
     editor.ui.registry.addToggleButton('backdroplink', {
       icon: 'link',
       tooltip: 'Insert/Edit Link',

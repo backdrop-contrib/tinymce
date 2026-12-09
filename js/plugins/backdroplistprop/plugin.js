@@ -86,7 +86,7 @@
   };
 
   // Register plugin features.
-  tinymce.PluginManager.add('backdroplistprop', function(editor, url) {
+  tinymce.PluginManager.add('backdroplistprop', function(editor, _url) {
     editor.ui.registry.addMenuItem('backdroplistorder', {
       icon: 'ordered-list',
       text: 'List properties...',

@@ -82,7 +82,7 @@
         window.addEventListener('contentLangSwitch', function (event) {
           editor.contentDocument.documentElement.setAttribute('lang', event.detail);
         });
-        editor.on('PreInit', function (event) {
+        editor.on('PreInit', function () {
           // @see https://github.com/tinymce/tinymce/issues/4830
           editor.contentDocument.documentElement.setAttribute('lang', contentLang);
           // Unregister formats, if any.
@@ -207,21 +207,21 @@
   });
 
   // The filter module triggers this.
-  $(window).on('editor:dialogsave', function (e, values) {
+  $(window).on('editor:dialogsave', function (_e, values) {
     if (Backdrop.tinymce.saveCallback) {
       Backdrop.tinymce.saveCallback(values);
     }
   });
 
   // Fires when hitting dialog Save or Close buttons.
-  $(window).on('dialogclose', function(event, ui) {
+  $(window).on('dialogclose', function(event) {
     if (event.target.id === 'tinymce-modal' && tinymce.activeEditor) {
       tinymce.activeEditor.iframeElement.focus();
     }
   });
 
   // Respond to dialogs that are closed, removing the current save handler.
-  $(window).on('dialog:afterclose', function (e, dialog, $element) {
+  $(window).on('dialog:afterclose', function () {
     if (Backdrop.tinymce.saveCallback) {
       Backdrop.tinymce.saveCallback = null;
     }
