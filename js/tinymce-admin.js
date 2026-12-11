@@ -41,8 +41,7 @@ Backdrop.behaviors.tinymceAdmin = {
     for (let profile in settings) {
       let feature = new Backdrop.EditorFeature(profile);
       let requiredHtml = [{'tags': settings[profile]}];
-      for (let n = 0; n < requiredHtml.length; n++) {
-        let ruleDefinition = requiredHtml[n];
+      for (const ruleDefinition of requiredHtml) {
         ruleDefinition.required = true;
         let profileRule = new Backdrop.EditorFeatureHTMLRule(ruleDefinition);
         feature.addHTMLRule(profileRule);
