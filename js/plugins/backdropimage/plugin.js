@@ -18,8 +18,7 @@
 
     if (node.nodeName === 'IMG') {
       let attribs = node.getAttributeNames();
-      for (let i = 0; i < attribs.length; i++) {
-        let name = attribs[i];
+      for (const name of attribs) {
         if (name.startsWith('data-mce')) {
           continue;
         }
@@ -88,9 +87,9 @@
       let parentFigure = editor.dom.getParents(selected, 'FIGURE');
       if (parentFigure.length) {
         let parent = parentFigure[0];
-        for (let i = 0; i < parent.childNodes.length; i++) {
-          if (parent.childNodes[i].nodeName === 'FIGCAPTION') {
-            captiontext = parent.childNodes[i].innerHTML;
+        for (const childNode of  parent.childNodes) {
+          if (childNode.nodeName === 'FIGCAPTION') {
+            captiontext = childNode.innerHTML;
             break;
           }
         }
@@ -177,8 +176,7 @@
     }
     let dummy = document.createElement('figcaption');
 
-    for (let i = 0; i < captionContent.length; i++) {
-      let node = captionContent[i];
+    for (let node of captionContent) {
       let children = node.children();
       if (!children.length) {
         if (node.name === '#text') {
@@ -242,8 +240,8 @@
     let caption = new tinymce.html.Node('figcaption', 1);
     let parsed = tinymce.html.DomParser({validate: false, forced_root_block: false}).parse(attrContent);
     let children = parsed.children();
-    for (let i = 0; i < children.length; i++) {
-      caption.append(children[i]);
+    for (const child of children) {
+      caption.append(child);
     }
     return caption;
   };
@@ -279,18 +277,18 @@
 
       // Parser fires when the editor initializes, or the code plugin submits.
       editor.parser.addAttributeFilter('data-caption', function (nodes) {
-        for (let i = 0; i < nodes.length; i++) {
+        for (const node of nodes) {
           // These "node" are AstNode, not dom node.
           // @see https://www.tiny.cloud/docs/tinymce/6/apis/tinymce.html.node/#Node
           let link;
-          if (nodes[i].parent.name === 'a') {
-            link = nodes[i].parent.clone();
-            nodes[i].parent.unwrap();
+          if (node.parent.name === 'a') {
+            link = node.parent.clone();
+            node.parent.unwrap();
           }
-          if (nodes[i].parent.name === 'p') {
-            nodes[i].parent.unwrap();
+          if (node.parent.name === 'p') {
+            node.parent.unwrap();
           }
-          let img = nodes[i].clone();
+          let img = node.clone();
           let caption = attributeToCaption(img.attr('data-caption'));
           let fig = new tinymce.html.Node('figure', 1);
           if (img.attr('data-align')) {
@@ -306,24 +304,24 @@
           fig.append(caption);
           img.attr('data-caption', null);
 
-          nodes[i].replace(fig);
+          node.replace(fig);
         }
       });
       // Serializer fires when saving, opening with code plugin, or switching
       // filter formatting options.
       editor.serializer.addNodeFilter('figure', function (nodes) {
-        for (let i = 0; i < nodes.length; i++) {
-          let childImgs = nodes[i].getAll('img');
+        for (const node of nodes) {
+          let childImgs = node.getAll('img');
           if (!childImgs.length) {
             // Remove empty figures, leave others untouched as figure can
             // contain almost anything. Not just images.
-            if (!nodes[i].children().length) {
-              nodes[i].remove();
+            if (!node.children().length) {
+              node.remove();
             }
             continue;
           }
           let img = childImgs[0].clone();
-          let captions = nodes[i].getAll('figcaption');
+          let captions = node.getAll('figcaption');
           if (captions.length) {
             let captionContent = captions[0].children();
             let content = captionAstNodeToString(captionContent);
@@ -334,14 +332,14 @@
           img.attr('data-mce-selected', null);
           // To p or not to p - tiny wraps it, anyway, but filter module doesn't handle well.
           let p = new tinymce.html.Node('p', 1);
-          if (nodes[i].attr('data-align')) {
-            img.attr('data-align', nodes[i].attr('data-align'));
+          if (node.attr('data-align')) {
+            img.attr('data-align', node.attr('data-align'));
           }
-          nodes[i].wrap(p);
+          node.wrap(p);
 
           let link;
           // Get all links, but filter out links in figcaptions.
-          let childLinks = nodes[i].getAll('a');
+          let childLinks = node.getAll('a');
           if (childLinks.length) {
             childLinks = childLinks.filter(function (item) {
               if (item.parent.name === 'figcaption') {
@@ -358,10 +356,10 @@
             link.attr('data-mce-href', null);
             link.attr('data-mce-selected', null);
             link.append(img);
-            nodes[i].replace(link);
+            node.replace(link);
           }
           else {
-            nodes[i].replace(img);
+            node.replace(img);
           }
         }
       });

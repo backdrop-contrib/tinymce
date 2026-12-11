@@ -29,8 +29,7 @@
       }
 
       let attribs = node.getAttributeNames();
-      for (let i = 0; i < attribs.length; i++) {
-        let name = attribs[i];
+      for (const name of attribs) {
         if (name.startsWith('data-mce')) {
           continue;
         }
@@ -81,8 +80,8 @@
     }
     else if (node.nodeName === 'A' && node.children.length) {
       // The link contains Dom elements, not only text - add back.
-      for (let i = 0; i < node.childNodes.length; i++) {
-        let clone = node.childNodes[i].cloneNode(true);
+      for (const childNode of node.childNodes) {
+        const clone = childNode.cloneNode(true);
         a.appendChild(clone);
       }
     }

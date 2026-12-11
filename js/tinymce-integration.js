@@ -88,8 +88,8 @@
           // Unregister formats, if any.
           if (typeof format.editorSettings.unregisterFmts !== 'undefined') {
             let fmts = format.editorSettings.unregisterFmts;
-            for (let i = 0; i < fmts.length; i++) {
-              editor.formatter.unregister(fmts[i]);
+            for (const format of fmts) {
+              editor.formatter.unregister(format);
             }
           }
 
