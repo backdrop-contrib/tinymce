@@ -6,6 +6,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run Oxlint
-        uses: indigoxela/gha_composite/actions/oxlint@main
+        uses: indigoxela/gha_composite/actions/oxlint@v1
         with:
           paths_to_check: "js"
